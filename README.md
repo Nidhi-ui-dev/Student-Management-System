@@ -1,10 +1,6 @@
 # Student-Management-System
 A Python-based student management and performance analysis system.
 
-# Student Management and Performance Analysis System
-
-A Python-based application to manage student records and analyse their academic performance.
-
 # Features
 - Add new student records
 - View all students
