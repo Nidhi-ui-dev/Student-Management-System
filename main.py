@@ -4,11 +4,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-#storage                                             Creates storage before anything else happens.
+# Storage - Creates storage before anything else happens.
+students = []
 
 
-students=[]                               
-#functions                                                 Defines what each feature should do.
+# Function to add student - Defines what each feature should do.
 def add_student():
     name = input("Enter student name: ")
     marks = int(input("Enter student marks: "))
@@ -31,24 +31,25 @@ def add_student():
     print("Student added successfully!")
 
 
+# View student function
 def view_students():
     for student in students:
         print(student)
-    save_students()
 
 
-#Search for a Student                         
+# Search for a Student
 def search_student():
     name = input("Enter student name to search: ")
 
     for student in students:
         if student["name"] == name:
             print(student)
-            save_students()
-
             return
-#function to calculate results
 
+    print("Student not found")
+
+
+# Function to calculate results
 def calculate_result():
     name = input("Enter student name: ")
 
@@ -71,11 +72,13 @@ def calculate_result():
             print("Total:", total)
             print("Average:", average)
             print("Grade:", grade)
-            
-            save_students()
+
+            return
+
+    print("Student not found")
 
 
-#update functiont
+# Update function
 def update_student():
     name = input("Enter student name: ")
 
@@ -88,12 +91,13 @@ def update_student():
 
             print("Student updated successfully!")
 
-        save_students()
+            save_students()
+            return
 
-        return
+    print("Student not found")
 
-#Create the delete function
 
+# Create the delete function
 def delete_student():
     name = input("Enter student name to delete: ")
 
@@ -104,13 +108,12 @@ def delete_student():
             print("Student deleted successfully!")
 
             save_students()
-
             return
 
     print("Student not found")
 
 
-#the analysis function
+# The analysis function
 def analyse_students():
 
     if len(students) == 0:
@@ -130,9 +133,8 @@ def analyse_students():
         print("Highest:", np.max(marks))
         print("Lowest:", np.min(marks))
 
-#2. Create the visualization function
 
-
+# 2. Create the visualization function
 def visualize_students():
 
     if len(students) == 0:
@@ -158,14 +160,17 @@ def visualize_students():
     plt.ylabel("Average Marks")
 
     plt.show()
-#function to save student records
 
+
+# Function to save student records
 def save_students():
     with open("students.json", "w") as file:
         json.dump(students, file)
 
     print("Student records saved successfully!")
 
+
+# Load Students function
 def load_students():
     global students
 
@@ -176,9 +181,12 @@ def load_students():
     except FileNotFoundError:
         students = []
 
-    load_students()
 
-#main menu                                         controls which fun runs when the user selxtes a particular choice
+# Load previously saved records before starting the program
+load_students()
+
+
+# Main menu - Controls which function runs when the user selects a particular choice.
 while True:
     print("\nSTUDENT MANAGEMENT SYSTEM")
     print("1. Add Student")
@@ -189,7 +197,7 @@ while True:
     print("6. Delete Student")
     print("7. Analyse Student Performance")
     print("8. Visualize Student Performance")
-    print("9. Exit")  
+    print("9. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -200,28 +208,27 @@ while True:
         view_students()
 
     elif choice == "3":
-     search_student()
+        search_student()
 
     elif choice == "4":
-     calculate_result()
+        calculate_result()
 
     elif choice == "5":
-     update_student()
+        update_student()
 
     elif choice == "6":
-     delete_student()
+        delete_student()
 
     elif choice == "7":
-     analyse_students()
+        analyse_students()
 
     elif choice == "8":
-     visualize_students()
+        visualize_students()
 
     elif choice == "9":
-     save_students()
-    print("Thank you!")
-    # break
-    # break
+        save_students()
+        print("Thank you!")
+        break
 
-    # else:
-    #     print("Invalid choice")
+    else:
+        print("Invalid choice")
